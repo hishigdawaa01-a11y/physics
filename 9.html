@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9-р ангийн Физикийн Шалгалт & Даалгаврын Систем</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans (Cyrillic дэмжлэгтэй) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti (Өндөр оноо авсан үед баяр хүргэх эффект) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Дээд цэс (Header) -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showScreen('home')">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-200">
+                    <i data-lucide="atom" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg sm:text-xl text-slate-900 leading-tight">Физик 9</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">Шалгалт ба Даалгаврын Систем</p>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-2 sm:gap-3">
+                <button onclick="showScreen('home')" id="nav-home" class="px-3 py-2 rounded-lg text-sm font-medium text-indigo-600 bg-indigo-50 transition flex items-center gap-1.5">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>Даалгавар</span>
+                </button>
+                <button onclick="showScreen('teacher')" id="nav-teacher" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Асуулт нэмэх</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Үндсэн агуулга -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- 1. НҮҮР ХУУДАС: ТҮВШИН БА СЭДЭВ СОНГОХ -->
+        <section id="screen-home" class="fade-in space-y-8">
+            <!-- Урилга хэсэг -->
+            <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-semibold tracking-wide mb-3">
+                        9-Р АНГИЙН ФИЗИКИЙН ХӨТӨЛБӨР
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-3 leading-snug">
+                        Мэдлэгээ сорьж, физикийн бодлогуудаа амжилттай бодоорой!
+                    </h2>
+                    <p class="text-indigo-100 text-sm sm:text-base mb-5">
+                        Өөрийн түвшинд тохируулан Амархан, Дунд, Хүнд ангиллаас сонгон даалгавраа гүйцэтгэж, оноо болон дэлгэрэнгүй тайлбарыг шууд хараарай.
+                    </p>
+                    <div class="flex flex-wrap gap-4 text-xs sm:text-sm font-medium text-white/90">
+                        <div class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300"></i> Шууд оноо тооцоолол</div>
+                        <div class="flex items-center gap-1.5"><i data-lucide="lightbulb" class="w-4 h-4 text-amber-300"></i> Бодолтын тайлбар</div>
+                        <div class="flex items-center gap-1.5"><i data-lucide="award" class="w-4 h-4 text-pink-300"></i> Урмын үгс</div>
+                    </div>
+                </div>
+                <!-- Чимэглэл дүрс -->
+                <i data-lucide="orbit" class="w-48 h-48 text-white/10 absolute -right-8 -bottom-8 pointer-events-none"></i>
+            </div>
+
+            <!-- Түвшин сонгох хэсэг -->
+            <div>
+                <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <i data-lucide="layers" class="w-5 h-5 text-indigo-600"></i>
+                    1. Даалгаврын түвшингээ сонгоно уу
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Амархан -->
+                    <div onclick="selectDifficulty('easy')" id="diff-card-easy" class="diff-card cursor-pointer rounded-2xl border-2 border-emerald-500 bg-emerald-50/40 p-5 transition-all hover:shadow-md relative">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Амархан</span>
+                            <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                <i data-lucide="smile" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base mb-1">Суурь ойлголт ба Нэгж</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">Физикийн үндсэн хэмжигдэхүүн, СИ системийн нэгж, энгийн томьёо сэргээн санах даалгаврууд.</p>
+                        <div class="text-xs font-semibold text-emerald-700" id="count-easy">Нийт: 0 асуулт</div>
+                    </div>
+
+                    <!-- Дунд -->
+                    <div onclick="selectDifficulty('medium')" id="diff-card-medium" class="diff-card cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-5 transition-all hover:shadow-md relative">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700">Дунд</span>
+                            <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+                                <i data-lucide="zap" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base mb-1">Хууль ба Тооцоолол</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">Омын хууль, Ньютоны хуулиуд, дулаан ба энергийн 1-2 үйлдэлтэй тооцоолох бодлогууд.</p>
+                        <div class="text-xs font-semibold text-amber-700" id="count-medium">Нийт: 0 асуулт</div>
+                    </div>
+
+                    <!-- Хүнд -->
+                    <div onclick="selectDifficulty('hard')" id="diff-card-hard" class="diff-card cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-5 transition-all hover:shadow-md relative">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">Хүнд</span>
+                            <div class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center">
+                                <i data-lucide="flame" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base mb-1">Олимпиад ба Шалгалт</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">Олон томьёо хослуулан бодох, задлан шинжлэх чадвар шаардсан ахисан түвшний бодлогууд.</p>
+                        <div class="text-xs font-semibold text-rose-700" id="count-hard">Нийт: 0 асуулт</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сэдэв болон Тохиргоо -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <i data-lucide="sliders" class="w-5 h-5 text-indigo-600"></i>
+                    2. Сэдэв болон Шалгалтын тохиргоо
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Физикийн бүлэг сэдэв:</label>
+                        <select id="topic-select" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
+                            <option value="all">Бүх сэдэв (Холимог)</option>
+                            <option value="Механик">Механик (Хөдөлгөөн, Хүч, Энерги)</option>
+                            <option value="Цахилгаан ба Соронзон">Цахилгаан ба Соронзон</option>
+                            <option value="Дулааны үзэгдэл">Дулааны үзэгдэл</option>
+                            <option value="Гэрэл ба Долгион">Гэрэл ба Долгион</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Хугацаа хэмжих горим:</label>
+                        <select id="timer-select" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
+                            <option value="0">Хугацаагүй (Чөлөөт горим)</option>
+                            <option value="300">5 минут (Шуурхай сорил)</option>
+                            <option value="600">10 минут (Шалгалтын горим)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Алдааны мэдэгдэл (Хэрэв тухайн шүүлтүүрт асуулт олдохгүй бол) -->
+                <div id="filter-warning" class="hidden mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                    <span>Сонгосон түвшин болон сэдэвт тохирох асуулт олдсонгүй. "Бүх сэдэв"-ийг сонгох эсвэл шинэ асуулт нэмнэ үү.</span>
+                </div>
+
+                <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
+                    <div class="text-sm text-slate-600">
+                        Сонгогдсон: <span id="selected-summary" class="font-bold text-indigo-600">Амархан • Бүх сэдэв</span>
+                    </div>
+                    <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2">
+                        <span>Даалгавар эхлүүлэх</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ШАЛГАЛТ ӨГӨХ ХЭСЭГ (QUIZ SCREEN) -->
+        <section id="screen-quiz" class="hidden fade-in max-w-3xl mx-auto">
+            <!-- Дээд мэдээллийн самбар -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-5 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                        <span id="quiz-badge-diff" class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-700">Амархан</span>
+                        <span id="quiz-badge-topic" class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-600">Механик</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div id="quiz-timer-box" class="hidden items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-50 text-rose-600 font-mono font-bold text-sm">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span id="quiz-timer">05:00</span>
+                        </div>
+                        <span class="text-sm font-bold text-slate-700">
+                            Асуулт <span id="quiz-current-num" class="text-indigo-600">1</span> / <span id="quiz-total-num">5</span>
+                        </span>
+                    </div>
+                </div>
+                <!-- Явцын зураас (Progress bar) -->
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="bg-indigo-600 h-full transition-all duration-300 rounded-full" style="width: 20%"></div>
+                </div>
+            </div>
+
+            <!-- Асуултын карт -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-5">
+                <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+                    Асуултын текст энд харагдана...
+                </h3>
+
+                <!-- Хариултын хувилбарууд -->
+                <div id="options-container" class="space-y-3">
+                    <!-- JS-ээр дүүргэнэ -->
+                </div>
+            </div>
+
+            <!-- Удирдлагын товчнууд -->
+            <div class="flex items-center justify-between gap-3">
+                <button onclick="prevQuestion()" id="btn-prev" class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    <span>Өмнөх</span>
+                </button>
+
+                <button onclick="confirmExitQuiz()" class="px-4 py-3 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 text-sm font-medium transition">
+                    Гарах
+                </button>
+
+                <button onclick="nextQuestion()" id="btn-next" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-200 transition flex items-center gap-2">
+                    <span id="btn-next-text">Дараах</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. ДҮН БА УРМЫН ҮГС ХАРУУЛАХ ХЭСЭГ (RESULTS SCREEN) -->
+        <section id="screen-result" class="hidden fade-in max-w-3xl mx-auto space-y-6">
+            <!-- Оноо ба Урмын үгийн карт -->
+            <div id="result-hero-card" class="rounded-3xl p-6 sm:p-10 text-center text-white shadow-xl bg-gradient-to-br from-indigo-600 to-purple-700 relative overflow-hidden">
+                <div class="relative z-10">
+                    <div id="result-icon-badge" class="w-16 h-16 mx-auto rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center mb-4 shadow-inner">
+                        <i data-lucide="trophy" class="w-9 h-9 text-amber-300"></i>
+                    </div>
+
+                    <p class="text-xs uppercase tracking-widest font-bold text-white/80 mb-1">ТАНЫ ГҮЙЦЭТГЭЛИЙН ҮНЭЛГЭЭ</p>
+                    <div class="flex items-baseline justify-center gap-2 my-2">
+                        <span id="result-score" class="text-5xl sm:text-6xl font-extrabold">8</span>
+                        <span class="text-2xl sm:text-3xl font-bold text-white/70">/ <span id="result-total">10</span></span>
+                    </div>
+                    <div class="inline-block px-4 py-1 rounded-full bg-white/20 text-sm font-bold mb-5">
+                        Амжилт: <span id="result-percent">80%</span> • Үнэлгээ: <span id="result-grade">А (Онц)</span>
+                    </div>
+
+                    <!-- Урмын үг -->
+                    <div class="max-w-xl mx-auto bg-white/15 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-white/20">
+                        <h3 id="encouragement-title" class="text-lg sm:text-xl font-bold mb-1.5 text-amber-200">
+                            Гайхалтай амжилт! 🎉
+                        </h3>
+                        <p id="encouragement-text" class="text-sm sm:text-base text-white/95 leading-relaxed">
+                            Чи физикийн хичээлдээ үнэхээр сайн байна! Ирээдүйн эрдэмтэн болох гараагаа амжилттай тавилаа!
+                        </p>
+                    </div>
+
+                    <!-- Дахин оролдох товчнууд -->
+                    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="retrySameQuiz()" class="px-6 py-3 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-sm shadow-md transition flex items-center gap-2">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Дахин бодох</span>
+                        </button>
+                        <button onclick="showScreen('home')" class="px-6 py-3 rounded-xl bg-indigo-900/40 hover:bg-indigo-900/60 border border-white/30 text-white font-bold text-sm transition flex items-center gap-2">
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+                            <span>Өөр түвшин сонгох</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Асуулт тус бүрийн бодолт ба тайлбар -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <i data-lucide="file-check-2" class="w-5 h-5 text-indigo-600"></i>
+                    Даалгаврын задлан шинжилгээ ба Бодолтын тайлбар
+                </h3>
+                <div id="review-container" class="space-y-5">
+                    <!-- JS-ээр дүүргэнэ -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. БАГШИЙН ХЭСЭГ: ШИНЭ АСУУЛТ НЭМЭХ (TEACHER / CUSTOM QUESTION) -->
+        <section id="screen-teacher" class="hidden fade-in max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Шинэ бодлого, асуулт нэмэх</h2>
+                        <p class="text-sm text-slate-500 mt-0.5">Өөрийн зохиосон 9-р ангийн физикийн даалгаврыг санд нэмнэ үү.</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                        <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                    </div>
+                </div>
+
+                <form id="add-question-form" onsubmit="handleAddQuestion(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Түвшин:</label>
+                            <select id="new-diff" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                                <option value="easy">Амархан</option>
+                                <option value="medium">Дунд</option>
+                                <option value="hard">Хүнд</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Бүлэг сэдэв:</label>
+                            <select id="new-topic" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none">
+                                <option value="Механик">Механик</option>
+                                <option value="Цахилгаан ба Соронзон">Цахилгаан ба Соронзон</option>
+                                <option value="Дулааны үзэгдэл">Дулааны үзэгдэл</option>
+                                <option value="Гэрэл ба Долгион">Гэрэл ба Долгион</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Асуулт / Бодлогын өгүүлбэр:</label>
+                        <textarea id="new-q-text" rows="3" required placeholder="Жишээ нь: 20 Ом эсэргүүцэлтэй дамжуулагчаар 0.5 А гүйдэл гүйх бол хүчдэлийг олно уу." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-indigo-500 focus:outline-none"></textarea>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="block text-sm font-semibold text-slate-700">Хариултын 4 хувилбар (Зөв хариултын урд талын дугуйг сонгоно уу):</label>
+                        
+                        <div class="flex items-center gap-3">
+                            <input type="radio" name="correct-opt" value="0" checked class="w-4 h-4 text-indigo-600 focus:ring-indigo-500">
+                            <input type="text" id="opt-0" required placeholder="А хувилбар (Жишээ: 10 В)" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <input type="radio" name="correct-opt" value="1" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500">
+                            <input type="text" id="opt-1" required placeholder="Б хувилбар (Жишээ: 40 В)" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <input type="radio" name="correct-opt" value="2" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500">
+                            <input type="text" id="opt-2" required placeholder="В хувилбар (Жишээ: 0.025 В)" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <input type="radio" name="correct-opt" value="3" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500">
+                            <input type="text" id="opt-3" required placeholder="Г хувилбар (Жишээ: 20.5 В)" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Бодолтын тайлбар (Сурагч хариулсны дараа харагдана):</label>
+                        <textarea id="new-explanation" rows="2" required placeholder="Жишээ нь: Омын хуулиар U = I × R = 0.5 А × 20 Ом = 10 В болно." class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"></textarea>
+                    </div>
+
+                    <!-- Амжилттай нэмэгдсэн мэдэгдэл -->
+                    <div id="add-success-msg" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i>
+                        <span>Шинэ асуулт амжилттай нэмэгдлээ! Та "Даалгавар" цэс рүү орж бодох боломжтой.</span>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-end gap-3">
+                        <button type="button" onclick="showScreen('home')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+                            Буцах
+                        </button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md shadow-indigo-200 transition flex items-center gap-2">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            <span>Санд хадгалах</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Энгийн баталгаажуулах цонх (Modal - alert/confirm-ийн оронд) -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl fade-in">
+            <h4 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Шалгалтаас гарах уу?</h4>
+            <p id="modal-body" class="text-sm text-slate-600 mb-6">Таны одоогийн хийсэн хариултууд хадгалагдахгүй устах болно.</p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Үгүй, үргэлжлүүлнэ</button>
+                <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Тийм, гарах</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Хөл хэсэг (Footer) -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <p>© 2026 9-р ангийн Физикийн Цахим Даалгаврын Систем</p>
+            <p>Сурах үйлсэд тань өндөр амжилт хүсье! 🚀</p>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. 9-Р АНГИЙН ФИЗИКИЙН АСУУЛТУУДЫН ӨГӨГДЛИЙН САН
+        // ==========================================
+        const defaultQuestions = [
+            // --- АМАРХАН ТҮВШИН (EASY) ---
+            {
+                id: 1,
+                difficulty: 'easy',
+                topic: 'Цахилгаан ба Соронзон',
+                question: 'Цахилгаан гүйдлийн хүчийг ямар багажаар хэмждэг вэ, СИ систем дэх нэгж нь юу вэ?',
+                options: [
+                    'Амперметрээр хэмжинэ, нэгж нь Ампер (А)',
+                    'Вольтметрээр хэмжинэ, нэгж нь Вольт (В)',
+                    'Омметрээр хэмжинэ, нэгж нь Ом (Ом)',
+                    'Динамометрээр хэмжинэ, нэгж нь Ньютон (Н)'
+                ],
+                correct: 0,
+                explanation: 'Цахилгаан гүйдлийн хүчийг (I) хэлхээнд цуваа холбосон Амперметрээр хэмждэг бөгөөд нэгж нь Ампер (А) юм.'
+            },
+            {
+                id: 2,
+                difficulty: 'easy',
+                topic: 'Механик',
+                question: 'Биеийн хурдатгалыг олох зөв томьёо аль нь вэ? (v₀ - эхний хурд, v - эцсийн хурд, t - хугацаа)',
+                options: [
+                    'a = (v - v₀) / t',
+                    'a = (v + v₀) × t',
+                    'a = s / t',
+                    'a = F × m'
+                ],
+                correct: 0,
+                explanation: 'Хурдатгал гэдэг нь нэгж хугацаанд хурд хэрхэн өөрчлөгдөж буйг илэрхийлэх хэмжигдэхүүн: a = (v - v₀) / t.'
+            },
+            {
+                id: 3,
+                difficulty: 'easy',
+                topic: 'Дулааны үзэгдэл',
+                question: 'Дулаан дамжуулалтын ямар хэлбэр вакуум (хоосон орчин)-д явагдах боломжтой вэ?',
+                options: [
+                    'Цацралаар дулаан шилжих',
+                    'Дулаан дамжуулал',
+                    'Конвекц (урсгал)',
+                    'Аль нь ч явагдахгүй'
+                ],
+                correct: 0,
+                explanation: 'Дулаан дамжуулал ба конвекц нь бөөмс (орчин) шаарддаг бол цацралаар дулаан шилжих нь цахилгаан соронзон долгионоор вакуумд ч тархдаг (Жишээ нь: Нарны дулаан Дэлхийд ирэх).'
+            },
+            {
+                id: 4,
+                difficulty: 'easy',
+                topic: 'Гэрэл ба Долгион',
+                question: 'Гэрлийн ойлтын хуулиар тусгалын өнцөг 35° бол ойлтын өнцөг хэдэн градус байх вэ?',
+                options: [
+                    '35°',
+                    '55°',
+                    '70°',
+                    '90°'
+                ],
+                correct: 0,
+                explanation: 'Гэрлийн ойлтын хууль ёсоор тусгалын өнцөг (α) нь ойлтын өнцөгтэй (β) үргэлж тэнцүү байдаг (α = β = 35°).'
+            },
+            {
+                id: 5,
+                difficulty: 'easy',
+                topic: 'Механик',
+                question: 'Механик ажил болон энергийн СИ систем дэх үндсэн нэгж аль нь вэ?',
+                options: [
+                    'Жоуль (Ж)',
+                    'Ватт (Вт)',
+                    'Паскаль (Па)',
+                    'Герц (Гц)'
+                ],
+                correct: 0,
+                explanation: 'Ажил (A) болон энергийн (E) нэгж нь Жоуль (Ж) юм. Харин Ватт нь чадлын нэгж, Паскаль нь даралтын нэгж болно.'
+            },
+            {
+                id: 6,
+                difficulty: 'easy',
+                topic: 'Цахилгаан ба Соронзон',
+                question: 'Ижил цэнэгтэй хоёр бие бие биедээ хэрхэн үйлчлэх вэ?',
+                options: [
+                    'Түлхэлцэнэ',
+                    'Таталцана',
+                    'Ямар ч үйлчлэл үзүүлэхгүй',
+                    'Эхлээд таталцаад дараа нь түлхэлцэнэ'
+                ],
+                correct: 0,
+                explanation: 'Ижил тэмдэгтэй (+ ба +, эсвэл - ба -) цэнэгүүд түлхэлцэж, эсрэг тэмдэгтэй (+ ба -) цэнэгүүд таталцдаг.'
+            },
+
+            // --- ДУНД ТҮВШИН (MEDIUM) ---
+            {
+                id: 7,
+                difficulty: 'medium',
+                topic: 'Цахилгаан ба Соронзон',
+                question: '24 Ом эсэргүүцэлтэй цахилгаан чийдэнг 12 В хүчдэлтэй үүсгүүрт холбовол түүгээр ямар хэмжээний гүйдэл гүйх вэ?',
+                options: [
+                    '0.5 А',
+                    '2 А',
+                    '288 А',
+                    '12 А'
+                ],
+                correct: 0,
+                explanation: 'Хэлхээний хэсгийн Омын хуулиар: I = U / R = 12 В / 24 Ом = 0.5 А.'
+            },
+            {
+                id: 8,
+                difficulty: 'medium',
+                topic: 'Механик',
+                question: '4 кг масстай биед 12 Н хүчээр үйлчлэхэд ямар хурдатгалтай хөдлөх вэ?',
+                options: [
+                    '3 м/с²',
+                    '48 м/с²',
+                    '0.33 м/с²',
+                    '8 м/с²'
+                ],
+                correct: 0,
+                explanation: 'Ньютоны II хуулиар: F = m × a ⟹ a = F / m = 12 Н / 4 кг = 3 м/с².'
+            },
+            {
+                id: 9,
+                difficulty: 'medium',
+                topic: 'Дулааны үзэгдэл',
+                question: '2 кг масстай усыг 20°C-аас 70°C хүртэл халаахад хичнээн хэмжээний дулааны энерги шаардагдах вэ? (Усны хувийн дулаан багтаамж c = 4200 Ж/(кг·°C))',
+                options: [
+                    '420 кЖ',
+                    '42 кЖ',
+                    '840 кЖ',
+                    '210 кЖ'
+                ],
+                correct: 0,
+                explanation: 'Q = c × m × Δt = 4200 × 2 × (70 - 20) = 4200 × 2 × 50 = 420,000 Ж = 420 кЖ.'
+            },
+            {
+                id: 10,
+                difficulty: 'medium',
+                topic: 'Механик',
+                question: '10 м/с хурдтай хөдөлж буй 2 кг масстай биеийн кинетик энерги хэд вэ?',
+                options: [
+                    '100 Ж',
+                    '200 Ж',
+                    '20 Ж',
+                    '50 Ж'
+                ],
+                correct: 0,
+                explanation: 'Кинетик энергийн томьёо: Eₖ = (m × v²) / 2 = (2 × 10²) / 2 = (2 × 100) / 2 = 100 Ж.'
+            },
+            {
+                id: 11,
+                difficulty: 'medium',
+                topic: 'Гэрэл ба Долгион',
+                question: 'Агаарт 340 м/с хурдтай тархах дууны долгионы давтамж 680 Гц бол долгионы уртыг олно уу.',
+                options: [
+                    '0.5 м',
+                    '2 м',
+                    '231,200 м',
+                    '340 м'
+                ],
+                correct: 0,
+                explanation: 'Долгионы хурд v = λ × ν тул долгионы урт λ = v / ν = 340 / 680 = 0.5 м.'
+            },
+            {
+                id: 12,
+                difficulty: 'medium',
+                topic: 'Цахилгаан ба Соронзон',
+                question: 'R₁ = 6 Ом ба R₂ = 12 Ом эсэргүүцлүүдийг зэрэгцээ холбоход ерөнхий эсэргүүцэл хэд болох вэ?',
+                options: [
+                    '4 Ом',
+                    '18 Ом',
+                    '9 Ом',
+                    '2 Ом'
+                ],
+                correct: 0,
+                explanation: 'Зэрэгцээ холболтын үед: R = (R₁ × R₂) / (R₁ + R₂) = (6 × 12) / (6 + 12) = 72 / 18 = 4 Ом.'
+            },
+
+            // --- ХҮНД ТҮВШИН (HARD) ---
+            {
+                id: 13,
+                difficulty: 'hard',
+                topic: 'Цахилгаан ба Соронзон',
+                question: '220 В хүчдэлд залгасан цахилгаан данхаар 5 А гүйдэл 2 минутын турш гүйжээ. Энэ хугацаанд ялгарах дулааны тоо хэмжээг олно уу.',
+                options: [
+                    '132 кЖ',
+                    '2.2 кЖ',
+                    '66 кЖ',
+                    '1100 кЖ'
+                ],
+                correct: 0,
+                explanation: 'Хугацааг секундэд шилжүүлнэ: t = 2 мин = 120 с. Жоуль-Ленцийн хуулиар: Q = U × I × t = 220 В × 5 А × 120 с = 132,000 Ж = 132 кЖ.'
+            },
+            {
+                id: 14,
+                difficulty: 'hard',
+                topic: 'Механик',
+                question: 'Тайван байдлаас хөдөлсөн машин 5 секундийн дотор 20 м/с хурдтай болов. Энэ хугацаанд машины туулсан замыг олно уу.',
+                options: [
+                    '50 м',
+                    '100 м',
+                    '4 м',
+                    '25 м'
+                ],
+                correct: 0,
+                explanation: '1) Хурдатгал: a = (v - v₀) / t = (20 - 0) / 5 = 4 м/с². 2) Зам: s = (a × t²) / 2 = (4 × 5²) / 2 = (4 × 25) / 2 = 50 м.'
+            },
+            {
+                id: 15,
+                difficulty: 'hard',
+                topic: 'Дулааны үзэгдэл',
+                question: 'Ашигт үйлийн коэффициент (АҮК) нь 40% байх халаагуурт 500 кЖ дулааны энерги өгөхөд түүнээс хэдий хэмжээний ашигтай дулаан гарган авах вэ?',
+                options: [
+                    '200 кЖ',
+                    '1250 кЖ',
+                    '300 кЖ',
+                    '40 кЖ'
+                ],
+                correct: 0,
+                explanation: 'АҮК-ийн томьёо: η = (Q_ашигтай / Q_нийт) × 100% ⟹ Q_ашигтай = (40% × 500 кЖ) / 100% = 200 кЖ.'
+            },
+            {
+                id: 16,
+                difficulty: 'hard',
+                topic: 'Гэрэл ба Долгион',
+                question: 'Цуглуулагч линзийн фокусын зай F = 20 см. Биеийг линзээс d = 30 см зайд байрлуулбал дүрс линзээс ямар зайд үүсэх вэ?',
+                options: [
+                    '60 см',
+                    '12 см',
+                    '50 см',
+                    '10 см'
+                ],
+                correct: 0,
+                explanation: 'Нимгэн линзийн томьёо: 1/F = 1/d + 1/f ⟹ 1/f = 1/20 - 1/30 = (3 - 2)/60 = 1/60 ⟹ f = 60 см.'
+            },
+            {
+                id: 17,
+                difficulty: 'hard',
+                topic: 'Механик',
+                question: '20 м өндрөөс чөлөөтэй унаж буй 1 кг масстай чулуу газарт хүрэх агшинд ямар хурдтай болох вэ? (Агаарын эсэргүүцлийг тооцохгүй, g = 10 м/с²)',
+                options: [
+                    '20 м/с',
+                    '200 м/с',
+                    '10 м/с',
+                    '40 м/с'
+                ],
+                correct: 0,
+                explanation: 'Энерги хадгалагдах хуулиар: mgh = mv²/2 ⟹ v = √(2gh) = √(2 × 10 × 20) = √400 = 20 м/с.'
+            },
+            {
+                id: 18,
+                difficulty: 'hard',
+                topic: 'Цахилгаан ба Соронзон',
+                question: 'Цуваа холбогдсон R₁ = 4 Ом ба R₂ = 6 Ом эсэргүүцлүүдийг 20 В хүчдэлд холбожээ. Хоёрдугаар эсэргүүцэл (R₂) дээр унах хүчдэлийг олно уу.',
+                options: [
+                    '12 В',
+                    '8 В',
+                    '20 В',
+                    '2 В'
+                ],
+                correct: 0,
+                explanation: '1) Ерөнхий эсэргүүцэл: R = R₁ + R₂ = 4 + 6 = 10 Ом. 2) Хэлхээний гүйдэл: I = U / R = 20 / 10 = 2 А. 3) R₂ дээрх хүчдэл: U₂ = I × R₂ = 2 А × 6 Ом = 12 В.'
+            }
+        ];
+
+        // Локал сангаас асуултуудыг унших (Хэрэв багш нэмсэн бол хадгалагдана)
+        let questionsDB = JSON.parse(localStorage.getItem('physics9_questions')) || [...defaultQuestions];
+
+        // ==========================================
+        // 2. АППЛИКЕЙШНИЙ ТӨЛӨВ (STATE)
+        // ==========================================
+        let selectedDifficulty = 'easy';
+        let activeQuestions = [];
+        let currentIdx = 0;
+        let userAnswers = [];
+        let timerInterval = null;
+        let secondsRemaining = 0;
+
+        const diffLabels = {
+            'easy': { name: 'Амархан', badgeClass: 'bg-emerald-100 text-emerald-700' },
+            'medium': { name: 'Дунд', badgeClass: 'bg-amber-100 text-amber-700' },
+            'hard': { name: 'Хүнд', badgeClass: 'bg-rose-100 text-rose-700' }
+        };
+
+        // Эхлэх үед тоолууруудыг шинэчлэх
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            updateQuestionCounts();
+            document.getElementById('topic-select').addEventListener('change', updateSummaryText);
+        });
+
+        // Дэлгэц хооронд шилжих
+        function showScreen(screenName) {
+            clearInterval(timerInterval);
+            ['home', 'quiz', 'result', 'teacher'].forEach(s => {
+                document.getElementById(`screen-${s}`).classList.add('hidden');
+            });
+            document.getElementById(`screen-${screenName}`).classList.remove('hidden');
+
+            // Навигацийн идэвхтэй төлөв
+            const navHome = document.getElementById('nav-home');
+            const navTeacher = document.getElementById('nav-teacher');
+            if (screenName === 'teacher') {
+                navTeacher.className = 'px-3 py-2 rounded-lg text-sm font-medium text-indigo-600 bg-indigo-50 transition flex items-center gap-1.5';
+                navHome.className = 'px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5';
+            } else {
+                navHome.className = 'px-3 py-2 rounded-lg text-sm font-medium text-indigo-600 bg-indigo-50 transition flex items-center gap-1.5';
+                navTeacher.className = 'px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5';
+            }
+
+            if (screenName === 'home') {
+                updateQuestionCounts();
+                document.getElementById('filter-warning').classList.add('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Түвшин тус бүрийн асуултын тоог шинэчлэх
+        function updateQuestionCounts() {
+            const easyCount = questionsDB.filter(q => q.difficulty === 'easy').length;
+            const medCount = questionsDB.filter(q => q.difficulty === 'medium').length;
+            const hardCount = questionsDB.filter(q => q.difficulty === 'hard').length;
+
+            document.getElementById('count-easy').textContent = `Нийт: ${easyCount} асуулт`;
+            document.getElementById('count-medium').textContent = `Нийт: ${medCount} асуулт`;
+            document.getElementById('count-hard').textContent = `Нийт: ${hardCount} асуулт`;
+        }
+
+        // Түвшин сонгох карт дээр дарах
+        function selectDifficulty(level) {
+            selectedDifficulty = level;
+            document.getElementById('filter-warning').classList.add('hidden');
+
+            // Бүх картын хүрээг энгийн болгох
+            document.getElementById('diff-card-easy').className = 'diff-card cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-5 transition-all hover:shadow-md relative';
+            document.getElementById('diff-card-medium').className = 'diff-card cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-5 transition-all hover:shadow-md relative';
+            document.getElementById('diff-card-hard').className = 'diff-card cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-5 transition-all hover:shadow-md relative';
+
+            // Сонгогдсон картыг тодруулах
+            const activeStyles = {
+                'easy': 'border-emerald-500 bg-emerald-50/40',
+                'medium': 'border-amber-500 bg-amber-50/40',
+                'hard': 'border-rose-500 bg-rose-50/40'
+            };
+            const card = document.getElementById(`diff-card-${level}`);
+            card.classList.remove('border-slate-200', 'bg-white');
+            activeStyles[level].split(' ').forEach(cls => card.classList.add(cls));
+
+            updateSummaryText();
+        }
+
+        function updateSummaryText() {
+            const topicVal = document.getElementById('topic-select').value;
+            const topicText = topicVal === 'all' ? 'Бүх сэдэв' : topicVal;
+            document.getElementById('selected-summary').textContent = `${diffLabels[selectedDifficulty].name} • ${topicText}`;
+        }
+
+        // ==========================================
+        // 3. ШАЛГАЛТ ЭХЛҮҮЛЭХ БА УДИРДАХ
+        // ==========================================
+        function startQuiz() {
+            const topicVal = document.getElementById('topic-select').value;
+            const timerSeconds = parseInt(document.getElementById('timer-select').value, 10);
+
+            // Асуултуудыг шүүх
+            let filtered = questionsDB.filter(q => q.difficulty === selectedDifficulty);
+            if (topicVal !== 'all') {
+                filtered = filtered.filter(q => q.topic === topicVal);
+            }
+
+            if (filtered.length === 0) {
+                document.getElementById('filter-warning').classList.remove('hidden');
+                return;
+            }
+
+            // Асуултуудыг санамсаргүй холих (Shuffle)
+            activeQuestions = filtered.sort(() => Math.random() - 0.5);
+            currentIdx = 0;
+            userAnswers = new Array(activeQuestions.length).fill(null);
+
+            // Дэлгэц солих
+            showScreen('quiz');
+
+            // Хугацаа хэмжигч тохируулах
+            const timerBox = document.getElementById('quiz-timer-box');
+            if (timerSeconds > 0) {
+                secondsRemaining = timerSeconds;
+                timerBox.classList.remove('hidden');
+                timerBox.classList.add('flex');
+                updateTimerDisplay();
+                timerInterval = setInterval(() => {
+                    secondsRemaining--;
+                    updateTimerDisplay();
+                    if (secondsRemaining <= 0) {
+                        clearInterval(timerInterval);
+                        finishQuiz();
+                    }
+                }, 1000);
+            } else {
+                timerBox.classList.add('hidden');
+                timerBox.classList.remove('flex');
+            }
+
+            renderQuestion();
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(secondsRemaining / 60).toString().padStart(2, '0');
+            const secs = (secondsRemaining % 60).toString().padStart(2, '0');
+            document.getElementById('quiz-timer').textContent = `${mins}:${secs}`;
+        }
+
+        function renderQuestion() {
+            const q = activeQuestions[currentIdx];
+            const total = activeQuestions.length;
+
+            // Толгой мэдээлэл
+            const diffBadge = document.getElementById('quiz-badge-diff');
+            diffBadge.textContent = diffLabels[q.difficulty].name;
+            diffBadge.className = `px-2.5 py-1 rounded-md text-xs font-bold ${diffLabels[q.difficulty].badgeClass}`;
+
+            document.getElementById('quiz-badge-topic').textContent = q.topic;
+            document.getElementById('quiz-current-num').textContent = currentIdx + 1;
+            document.getElementById('quiz-total-num').textContent = total;
+
+            // Progress bar
+            const percent = ((currentIdx + 1) / total) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+
+            // Асуулт
+            document.getElementById('question-text').textContent = `${currentIdx + 1}. ${q.question}`;
+
+            // Хариултууд
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            const letters = ['А', 'Б', 'В', 'Г'];
+
+            q.options.forEach((optText, index) => {
+                const isSelected = userAnswers[currentIdx] === index;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectOption(index);
+                btn.className = `w-full text-left p-4 rounded-xl border-2 transition-all flex items-center gap-3.5 ${
+                    isSelected 
+                    ? 'border-indigo-600 bg-indigo-50/70 text-indigo-950 font-semibold shadow-xs' 
+                    : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-slate-700'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 transition ${
+                        isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'
+                    }">${letters[index]}</span>
+                    <span class="text-sm sm:text-base leading-snug">${optText}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Өмнөх / Дараах товчны төлөв
+            document.getElementById('btn-prev').disabled = currentIdx === 0;
+            const nextBtnText = document.getElementById('btn-next-text');
+            if (currentIdx === total - 1) {
+                nextBtnText.textContent = 'Дуусгах ба Оноо харах';
+                document.getElementById('btn-next').classList.replace('bg-indigo-600', 'bg-emerald-600');
+                document.getElementById('btn-next').classList.replace('hover:bg-indigo-700', 'hover:bg-emerald-700');
+            } else {
+                nextBtnText.textContent = 'Дараах';
+                document.getElementById('btn-next').classList.replace('bg-emerald-600', 'bg-indigo-600');
+                document.getElementById('btn-next').classList.replace('hover:bg-emerald-700', 'hover:bg-indigo-700');
+            }
+        }
+
+        function selectOption(optionIndex) {
+            userAnswers[currentIdx] = optionIndex;
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIdx < activeQuestions.length - 1) {
+                currentIdx++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        // Шалгалтаас гарах баталгаажуулалт
+        function confirmExitQuiz() {
+            document.getElementById('custom-modal').classList.remove('hidden');
+            document.getElementById('modal-confirm-btn').onclick = () => {
+                closeModal();
+                showScreen('home');
+            };
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 4. ОНОО ТООЦОХ БА УРМЫН ҮГС ХАРУУЛАХ
+        // ==========================================
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen('result');
+
+            let score = 0;
+            activeQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) {
+                    score++;
+                }
+            });
+
+            const total = activeQuestions.length;
+            const percent = Math.round((score / total) * 100);
+
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('result-total').textContent = total;
+            document.getElementById('result-percent').textContent = `${percent}%`;
+
+            // Үнэлгээ ба Урмын үг тодорхойлох
+            const heroCard = document.getElementById('result-hero-card');
+            const titleEl = document.getElementById('encouragement-title');
+            const textEl = document.getElementById('encouragement-text');
+            const gradeEl = document.getElementById('result-grade');
+            const iconBadge = document.getElementById('result-icon-badge');
+
+            if (percent >= 80) {
+                // Өндөр амжилт
+                heroCard.className = 'rounded-3xl p-6 sm:p-10 text-center text-white shadow-xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 relative overflow-hidden';
+                gradeEl.textContent = percent >= 90 ? 'A (Онц)' : 'B (Сайн)';
+                titleEl.textContent = 'Гайхалтай амжилт! Баяр хүргэе! 🎉';
+                textEl.textContent = 'Чи физикийн хичээлдээ үнэхээр сайн байна! Шинжлэх ухааны зүй тогтлыг гүнзгий ойлгож, ирээдүйн эрдэмтэн болох гараагаа амжилттай тавилаа!';
+                iconBadge.innerHTML = '<i data-lucide="trophy" class="w-9 h-9 text-amber-300"></i>';
+                
+                // Баярын конфетти цацах
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+                }
+            } else if (percent >= 50) {
+                // Дунд зэргийн амжилт
+                heroCard.className = 'rounded-3xl p-6 sm:p-10 text-center text-white shadow-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-violet-700 relative overflow-hidden';
+                gradeEl.textContent = percent >= 70 ? 'C (Дунд)' : 'D (Хангалттай)';
+                titleEl.textContent = 'Сайн байна! Амжилт ойрхон байна! 💪';
+                textEl.textContent = 'Чи үндсэн ойлголтуудаа сайн эзэмшсэн байна. Бага зэрэг хичээвэл бүр илүү өндөр оноо авч чадна. Доорх алдсан бодлогуудын тайлбарыг анхааралтай уншаарай!';
+                iconBadge.innerHTML = '<i data-lucide="thumbs-up" class="w-9 h-9 text-amber-200"></i>';
+            } else {
+                // Бага оноо
+                heroCard.className = 'rounded-3xl p-6 sm:p-10 text-center text-white shadow-xl bg-gradient-to-br from-amber-600 via-orange-600 to-rose-600 relative overflow-hidden';
+                gradeEl.textContent = 'F (Дахин давтах)';
+                titleEl.textContent = 'Шантрах хэрэггүй! Давтах тусам сайжирна! 🌟';
+                textEl.textContent = 'Физик бол алдаанаасаа суралцаж, бодлого бодох тусам ойлгогддог гайхалтай шинжлэх ухаан. Тайлбаруудыг нэг бүрчлэн уншаад дахин оролдоод үзээрэй, чи заавал чадна!';
+                iconBadge.innerHTML = '<i data-lucide="sparkles" class="w-9 h-9 text-yellow-200"></i>';
+            }
+
+            lucide.createIcons();
+            renderReviewList();
+        }
+
+        function retrySameQuiz() {
+            currentIdx = 0;
+            userAnswers = new Array(activeQuestions.length).fill(null);
+            showScreen('quiz');
+            renderQuestion();
+        }
+
+        // Асуулт бүрийн зөв/буруу болон бодолтын тайлбарыг харуулах
+        function renderReviewList() {
+            const container = document.getElementById('review-container');
+            container.innerHTML = '';
+            const letters = ['А', 'Б', 'В', 'Г'];
+
+            activeQuestions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.correct;
+                const isUnanswered = userAns === null;
+
+                const card = document.createElement('div');
+                card.className = `p-5 rounded-2xl border-2 ${
+                    isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'
+                }`;
+
+                const userChoiceText = isUnanswered 
+                    ? '<span class="italic text-slate-400">Хариулаагүй</span>' 
+                    : `${letters[userAns]}) ${q.options[userAns]}`;
+                const correctChoiceText = `${letters[q.correct]}) ${q.options[q.correct]}`;
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <h4 class="font-bold text-slate-900 text-sm sm:text-base">${idx + 1}. ${q.question}</h4>
+                        <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 ${
+                            isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
+                        }">
+                            ${isCorrect ? '✓ Зөв' : '✕ Алдаатай'}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm mb-3">
+                        <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                            <span class="text-slate-500 block text-xs mb-0.5">Таны хариулт:</span>
+                            <span class="font-semibold ${isCorrect ? 'text-emerald-700' : 'text-rose-600'}">${userChoiceText}</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-white border border-emerald-200">
+                            <span class="text-slate-500 block text-xs mb-0.5">Зөв хариулт:</span>
+                            <span class="font-semibold text-emerald-700">${correctChoiceText}</span>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-indigo-50/80 border border-indigo-100 text-xs sm:text-sm text-slate-700">
+                        <span class="font-bold text-indigo-800 block mb-1">💡 Бодолт ба Тайлбар:</span>
+                        ${q.explanation}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // 5. БАГШИЙН ХЭСЭГ: ШИНЭ АСУУЛТ НЭМЭХ
+        // ==========================================
+        function handleAddQuestion(e) {
+            e.preventDefault();
+
+            const diff = document.getElementById('new-diff').value;
+            const topic = document.getElementById('new-topic').value;
+            const qText = document.getElementById('new-q-text').value.trim();
+            const opts = [
+                document.getElementById('opt-0').value.trim(),
+                document.getElementById('opt-1').value.trim(),
+                document.getElementById('opt-2').value.trim(),
+                document.getElementById('opt-3').value.trim()
+            ];
+            const correctIdx = parseInt(document.querySelector('input[name="correct-opt"]:checked').value, 10);
+            const explanation = document.getElementById('new-explanation').value.trim();
+
+            const newQuestion = {
+                id: Date.now(),
+                difficulty: diff,
+                topic: topic,
+                question: qText,
+                options: opts,
+                correct: correctIdx,
+                explanation: explanation
+            };
+
+            questionsDB.push(newQuestion);
+            localStorage.setItem('physics9_questions', JSON.stringify(questionsDB));
+
+            // Форм цэвэрлэх
+            document.getElementById('add-question-form').reset();
+            const msg = document.getElementById('add-success-msg');
+            msg.classList.remove('hidden');
+            setTimeout(() => msg.classList.add('hidden'), 5000);
+        }
+    </script>
+</body>
+</html>
